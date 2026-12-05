@@ -22,6 +22,10 @@ PanelWindow {
   implicitHeight: pillHeight + gaps * 2
   color: "transparent"
 
+  mask: Region {
+    item: pill
+  }
+
   RectangularShadow {
     anchors.fill: pill
     radius: pill.radius

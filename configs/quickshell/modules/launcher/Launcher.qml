@@ -15,10 +15,11 @@ PanelWindow {
     left: true
     right: true
   }
+  color: "transparent"
+
   mask: Region {
     item: launcher
   }
-  color: "transparent"
 
   IpcHandler {
     target: "launcher"
