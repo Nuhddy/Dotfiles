@@ -86,12 +86,34 @@ PanelWindow {
         text: DateTime.format("HH:mm")
       }
 
-      // TODO: notifications system
+      // TODO: customizable/event-aware dynamic module
+
+      // Battery status
       Rectangle {
         implicitWidth: dotSize * 5 + dotSpacing * 4
         implicitHeight: dotSize / 2
         radius: height / 2
         color: Qt.alpha(root.colFg, 0.4)
+
+        Rectangle {
+          anchors {
+            verticalCenter: parent.verticalCenter
+            left: parent.left
+          }
+          implicitWidth: UPower.percentage * parent.width
+          implicitHeight: parent.height
+          radius: parent.radius
+
+          color: {
+            if (UPower.state === "Charging") {
+              return root.colGreen;
+            } else if (UPower.state === "Discharging" && UPower.percentage < 0.20) {
+              return root.colRed;
+            } else {
+              return root.colFg;
+            }
+          }
+        }
       }
     }
   }

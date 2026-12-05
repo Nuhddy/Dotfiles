@@ -9,8 +9,9 @@ ShellRoot {
   readonly property color colBg: "#181825"
   readonly property color colFg: "#eae3e6"
   readonly property color colRed: "#e81b33"
+  readonly property color colGreen: "#18ce3a"
 
-  readonly property var fontSans: Qt.font({
+  readonly property font fontSans: Qt.font({
     family: "sans",
     pointSize: 11,
     weight: Font.Medium
