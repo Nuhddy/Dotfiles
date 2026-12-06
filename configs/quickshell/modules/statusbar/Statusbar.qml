@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.services
 
@@ -56,7 +57,8 @@ PanelWindow {
           Rectangle {
             required property int modelData
 
-            readonly property var workspace: HyprlandEvents.workspaces.values.find(ws => ws.id === modelData + 1)
+            readonly property var workspaceId: modelData + 1
+            readonly property var workspace: HyprlandEvents.workspaces.values.find(ws => ws.id === workspaceId)
 
             implicitWidth: dotSize
             implicitHeight: dotSize
@@ -73,6 +75,19 @@ PanelWindow {
                 }
               } else {
                 return Qt.alpha(root.colFg, 0.4);
+              }
+            }
+
+            MouseArea {
+              anchors.fill: parent
+              acceptedButtons: Qt.LeftButton | Qt.RightButton
+              cursorShape: Qt.PointingHandCursor
+              onClicked: e => {
+                if (e.button == Qt.RightButton) {
+                  Hyprland.dispatch(`hl.dsp.window.move({workspace = ${workspaceId}})`);
+                } else {
+                  Hyprland.dispatch(`hl.dsp.focus({workspace = ${workspaceId}})`);
+                }
               }
             }
           }
