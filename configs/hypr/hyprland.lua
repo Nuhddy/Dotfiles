@@ -12,7 +12,7 @@ hl.monitor {
 -- Autostart
 hl.on('hyprland.start', function()
   hl.exec_cmd 'noctalia'
-  hl.exec_cmd 'qs -nd'
+  hl.exec_cmd 'qs -c retro-color -nd'
   hl.exec_cmd 'jamesdsp -t'
   hl.exec_cmd 'bitwarden'
   hl.exec_cmd 'nextcloud'
@@ -68,23 +68,23 @@ local inner_gaps = 4
 local outer_gaps = inner_gaps * 2
 hl.config {
   general = {
-    border_size = 1,
+    border_size = 2,
     gaps_in = inner_gaps,
     gaps_out = {
-      top = outer_gaps + 36,
+      top = 30,
       bottom = outer_gaps,
       left = outer_gaps,
       right = outer_gaps,
     },
     col = {
-      active_border = '#89b4fa',
-      inactive_border = '#585b70',
+      active_border = '#e86c45',
+      inactive_border = '#4a4b44',
     },
     allow_tearing = true,
   },
   decoration = {
     blur = { enabled = false },
-    rounding = 14,
+    -- rounding = 14,
   },
 }
 
