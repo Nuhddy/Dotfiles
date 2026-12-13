@@ -194,6 +194,28 @@ require('Comment').setup {
   pre_hook = require('ts_context_commentstring.integrations.comment_nvim').create_pre_hook(),
 }
 
+-- File explorer
+vim.pack.add {
+  {
+    src = gh 'nvim-neo-tree/neo-tree.nvim',
+    version = vim.version.range '3',
+  },
+  gh 'nvim-lua/plenary.nvim',
+  gh 'muniftanjim/nui.nvim',
+  gh 'nvim-tree/nvim-web-devicons',
+}
+require('neo-tree').setup {
+  window = {
+    width = 30,
+  }
+}
+vim.keymap.set(
+  'n',
+  '<leader>e',
+  function() vim.cmd 'Neotree toggle' end,
+  { desc = 'Toggle explorer' }
+)
+
 -- Guess indentation
 vim.pack.add { gh 'nmac427/guess-indent.nvim' }
 require('guess-indent').setup {}
