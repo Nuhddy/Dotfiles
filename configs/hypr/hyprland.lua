@@ -71,7 +71,7 @@ hl.config {
     border_size = 2,
     gaps_in = inner_gaps,
     gaps_out = {
-      top = 30,
+      top = 0,
       bottom = outer_gaps,
       left = outer_gaps,
       right = outer_gaps,

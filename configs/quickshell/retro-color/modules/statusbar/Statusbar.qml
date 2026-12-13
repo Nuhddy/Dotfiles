@@ -6,7 +6,6 @@ import qs.modules.statusbar.widgets
 PanelWindow {
   readonly property int padding: 3
 
-  exclusionMode: ExclusionMode.Ignore
   WlrLayershell.layer: WlrLayer.Top
 
   anchors {
