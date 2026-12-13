@@ -1,5 +1,6 @@
 import QtQuick
 import qs.modules.statusbar.components
+import qs.modules.statusbar.popups
 import qs.services
 
 WidgetWrapper {
@@ -10,5 +11,20 @@ WidgetWrapper {
     color: root.colFg
     font: root.fontSans
     text: DateTime.format("HH:mm")
+  }
+
+  MouseArea {
+    anchors.fill: child
+    cursorShape: Qt.PointingHandCursor
+    acceptedButtons: Qt.LeftButton
+    onClicked: e => {
+      if (e.button === Qt.LeftButton)
+        calendarPopup.visible = !calendarPopup.visible;
+        calendarPopup.currentDate = new Date();
+    }
+  }
+
+  CalendarPopup {
+    id: calendarPopup
   }
 }

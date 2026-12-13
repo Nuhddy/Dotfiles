@@ -5,6 +5,8 @@ import Quickshell.Wayland
 import qs.modules.statusbar.widgets
 
 PanelWindow {
+  id: statusbarWindow
+
   readonly property int pillHeight: 30
   readonly property int gaps: 6
 
