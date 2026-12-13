@@ -19,11 +19,12 @@ Item {
       gravity: Edges.Bottom
       margins.bottom: -(parent.height + child.height) / 2
     }
+    implicitWidth: popupLabel.contentWidth + padding * 2
+    implicitHeight: popupLabel.contentHeight + padding * 2
     color: "transparent"
 
     Rectangle {
-      implicitWidth: popupLabel.contentWidth + padding * 2
-      implicitHeight: popupLabel.contentHeight + padding * 2
+      anchors.fill: parent
 
       border {
         color: root.colOverlay
