@@ -19,7 +19,10 @@
     nixos-wsl.url = "github:/nix-community/NixOS-WSL/main";
 
     nixcord.url = "github:kaylorben/nixcord";
-    catppuccin.url = "github:catppuccin/nix";
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     globalprotect-openconnect.url = "github:yuezk/GlobalProtect-openconnect";
     noctalia = {
       url = "github:noctalia-dev/noctalia/cachix";

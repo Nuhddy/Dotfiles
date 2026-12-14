@@ -179,9 +179,32 @@ au('PackChanged', {
 vim.pack.add { gh 'nvim-mini/mini.nvim' }
 
 -- Colorscheme
-vim.pack.add { { src = (gh 'catppuccin/nvim'), name = 'catppuccin' } }
-require('catppuccin').setup { no_italic = true }
-vim.cmd.colorscheme 'catppuccin'
+vim.pack.add { gh 'rebelot/kanagawa.nvim' }
+require('kanagawa').setup {
+  background = { dark = 'dragon' },
+  colors = {
+    palette = {
+      dragonGreen = '#7eb27e',
+      dragonGreen2 = '#8aa273',
+      dragonPink = '#a68ea7',
+      dragonOrange = '#c58f6c',
+      dragonOrange2 = '#c9866b',
+      dragonBlue2 = '#82a7b9',
+      dragonViolet = '#828fae',
+      dragonRed = '#da6259',
+      dragonAqua = '#88aaa7',
+      dragonTeal = '#8c9cbd',
+      dragonYellow = '#d3b87b',
+    },
+    theme = {
+      dragon = {
+        ui = { bg_gutter = 'none' },
+      },
+    },
+  },
+}
+vim.o.background = 'dark'
+vim.cmd.colorscheme 'kanagawa'
 
 -- Comments
 vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -207,7 +230,7 @@ vim.pack.add {
 require('neo-tree').setup {
   window = {
     width = 30,
-  }
+  },
 }
 vim.keymap.set(
   'n',

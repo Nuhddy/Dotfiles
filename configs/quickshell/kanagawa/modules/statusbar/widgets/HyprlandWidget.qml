@@ -32,9 +32,9 @@ WidgetWrapper {
             else if (workspace.focused)
               return root.colAccent;
             else
-              return root.colSubtext;
+              return root.colOverlay;
           else
-            return root.colOverlay;
+            return root.colBlack;
         }
       }
     }

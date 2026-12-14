@@ -7,8 +7,9 @@ Rectangle {
   color: "transparent"
   border {
     color: hover.hovered ? root.colOverlay : "transparent"
-    width: 2
+    width: 1
   }
+  antialiasing: true
   implicitWidth: child.width + padding * 2
   implicitHeight: parent.height
 

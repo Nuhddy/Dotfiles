@@ -28,7 +28,7 @@ Item {
 
       border {
         color: root.colOverlay
-        width: 2
+        width: 1
       }
       antialiasing: true
       color: root.colBg
@@ -38,7 +38,7 @@ Item {
 
         anchors.centerIn: parent
         color: root.colFg
-        font: root.fontSerif
+        font: root.fontMonospace
 
         text: label
       }
