@@ -1,19 +1,3 @@
---[[
-nix packages needed:
-ripgrep
-gcc
-tree-sitter
-stylua
-alejandra
-black
-typstyle
-fantomas
-astyle
-lua-language-server
-pyright
-java-language-server
-]]
-
 vim.loader.enable() -- lua modules caching
 
 local au = vim.api.nvim_create_autocmd
