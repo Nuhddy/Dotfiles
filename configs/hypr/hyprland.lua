@@ -78,7 +78,7 @@ hl.config {
       right = outer_gaps,
     },
     col = {
-      active_border = '#E82424',
+      active_border = '#FF5D62',
       inactive_border = '#393836',
     },
     allow_tearing = true,
