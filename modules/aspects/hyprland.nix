@@ -28,5 +28,7 @@
             cc_token = secrets.coolerControlToken;
           };
       };
+
+    services.awww.enable = true;
   };
 }

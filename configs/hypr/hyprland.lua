@@ -11,8 +11,9 @@ hl.monitor {
 
 -- Autostart
 hl.on('hyprland.start', function()
+  hl.exec_cmd 'awww clear 181816'
   hl.exec_cmd 'noctalia'
-  hl.exec_cmd 'qs -nd'
+  hl.exec_cmd 'qs -c kanagawa -nd'
   hl.exec_cmd 'jamesdsp -t'
   hl.exec_cmd 'bitwarden'
   hl.exec_cmd 'nextcloud'
@@ -71,20 +72,20 @@ hl.config {
     border_size = 1,
     gaps_in = inner_gaps,
     gaps_out = {
-      top = outer_gaps + 36,
+      top = 0,
       bottom = outer_gaps,
       left = outer_gaps,
       right = outer_gaps,
     },
     col = {
-      active_border = '#89b4fa',
-      inactive_border = '#585b70',
+      active_border = '#FF5D62',
+      inactive_border = '#393836',
     },
     allow_tearing = true,
   },
   decoration = {
     blur = { enabled = false },
-    rounding = 14,
+    -- rounding = 14,
   },
 }
 

@@ -1,19 +1,3 @@
---[[
-nix packages needed:
-ripgrep
-gcc
-tree-sitter
-stylua
-alejandra
-black
-typstyle
-fantomas
-astyle
-lua-language-server
-pyright
-java-language-server
-]]
-
 vim.loader.enable() -- lua modules caching
 
 local au = vim.api.nvim_create_autocmd
@@ -179,9 +163,32 @@ au('PackChanged', {
 vim.pack.add { gh 'nvim-mini/mini.nvim' }
 
 -- Colorscheme
-vim.pack.add { { src = (gh 'catppuccin/nvim'), name = 'catppuccin' } }
-require('catppuccin').setup { no_italic = true }
-vim.cmd.colorscheme 'catppuccin'
+vim.pack.add { gh 'rebelot/kanagawa.nvim' }
+require('kanagawa').setup {
+  background = { dark = 'dragon' },
+  colors = {
+    palette = {
+      dragonGreen = '#7eb27e',
+      dragonGreen2 = '#8aa273',
+      dragonPink = '#a68ea7',
+      dragonOrange = '#c58f6c',
+      dragonOrange2 = '#c9866b',
+      dragonBlue2 = '#82a7b9',
+      dragonViolet = '#828fae',
+      dragonRed = '#da6259',
+      dragonAqua = '#88aaa7',
+      dragonTeal = '#8c9cbd',
+      dragonYellow = '#d3b87b',
+    },
+    theme = {
+      dragon = {
+        ui = { bg_gutter = 'none' },
+      },
+    },
+  },
+}
+vim.o.background = 'dark'
+vim.cmd.colorscheme 'kanagawa'
 
 -- Comments
 vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -193,6 +200,28 @@ vim.pack.add { gh 'numtostr/comment.nvim' }
 require('Comment').setup {
   pre_hook = require('ts_context_commentstring.integrations.comment_nvim').create_pre_hook(),
 }
+
+-- File explorer
+vim.pack.add {
+  {
+    src = gh 'nvim-neo-tree/neo-tree.nvim',
+    version = vim.version.range '3',
+  },
+  gh 'nvim-lua/plenary.nvim',
+  gh 'muniftanjim/nui.nvim',
+  gh 'nvim-tree/nvim-web-devicons',
+}
+require('neo-tree').setup {
+  window = {
+    width = 30,
+  },
+}
+vim.keymap.set(
+  'n',
+  '<leader>e',
+  function() vim.cmd 'Neotree toggle' end,
+  { desc = 'Toggle explorer' }
+)
 
 -- Guess indentation
 vim.pack.add { gh 'nmac427/guess-indent.nvim' }

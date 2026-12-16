@@ -10,13 +10,10 @@ Rectangle {
   implicitWidth: child.width + padding * 2
   implicitHeight: 22
   radius: height / 2
-  color: mouse.containsMouse ? Qt.alpha(root.colFg, 0.1) : "transparent"
+  color: hover.hovered ? Qt.alpha(root.colFg, 0.1) : "transparent"
 
-  MouseArea {
-    id: mouse
-    anchors.fill: parent
-    hoverEnabled: true
-    cursorShape: Qt.PointingHandCursor
+  HoverHandler {
+    id: hover
   }
 
   Behavior on color {

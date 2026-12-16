@@ -175,7 +175,6 @@
             '';
         });
       };
-      quickCss = "@import url(\"https://catppuccin.github.io/discord/dist/catppuccin-mocha.theme.css\");";
       config = {
         useQuickCss = true;
         frameless = true;

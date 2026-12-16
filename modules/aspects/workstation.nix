@@ -1,7 +1,6 @@
 {inputs, ...}: {
   flake.modules.nixos.workstation = {pkgs, ...}: {
     imports = [
-      inputs.catppuccin.nixosModules.catppuccin
       inputs.bootvine.nixosModules.default
     ];
 
@@ -30,12 +29,6 @@
       flake = "/home/nuhddy/.config/nixos";
     };
 
-    catppuccin = {
-      enable = true;
-      accent = "blue";
-      cache.enable = true;
-    };
-
     services.bootvine.enable = true;
 
     # Binary caches
@@ -62,8 +55,6 @@
     secrets,
     ...
   }: {
-    imports = [inputs.catppuccin.homeModules.catppuccin];
-
     home.packages = with pkgs; [
       tree
       p7zip
@@ -85,11 +76,6 @@
       git-crypt
     ];
 
-    catppuccin = {
-      enable = true;
-      accent = "blue";
-      nvim.enable = false;
-    };
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;

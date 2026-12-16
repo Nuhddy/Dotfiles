@@ -64,6 +64,7 @@ in {
       "workstation"
       "neovim"
       "hardware"
+      "theme"
       "desktopEnvironment"
       "hyprland"
       "noctalia"
